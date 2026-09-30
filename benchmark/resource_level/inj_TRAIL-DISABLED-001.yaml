@@ -1,0 +1,11 @@
+# ReCIR injection template: TRAIL-DISABLED-001
+# CloudTrail IsLogging=false
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  LogBucket:
+    Type: AWS::S3::Bucket
+  OffTrail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      S3BucketName: !Ref LogBucket
+      IsLogging: false

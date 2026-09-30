@@ -1,0 +1,7 @@
+# ReCIR injection template: S3-LOG-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NoLogBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-nolog-bucket

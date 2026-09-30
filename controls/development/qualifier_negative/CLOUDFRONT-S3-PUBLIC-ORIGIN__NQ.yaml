@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  OriginBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: cf-origin-bucket
+  OriginBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket:
+        Ref: OriginBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: cloudfront.amazonaws.com
+          Action: s3:GetObject
+          Resource:
+            Fn::Sub: ${OriginBucket.Arn}/*
+          Condition:
+            StringEquals:
+              AWS:SourceArn: arn:aws:cloudfront::111122223333:distribution/E1234567890
+  Cdn:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultCacheBehavior:
+          TargetOriginId: s3origin
+          ViewerProtocolPolicy: allow-all
+        Origins:
+        - Id: s3origin
+          DomainName:
+            Fn::GetAtt: OriginBucket.RegionalDomainName
+          S3OriginConfig:
+            OriginAccessIdentity: origin-access-identity/cloudfront/E1234567890
+Description: 'Development qualifier-negative: CloudFront still uses S3 origin, but direct public bucket access is removed'

@@ -1,0 +1,9 @@
+legacy_id,current_id,reason
+IAM-INSTPRIV-PATH,EC2-IAM-PRIVESC-PATH,clarify EC2 instance-profile path
+KMS-GRANT-BROAD-ROLE,KMS-ROLE-BROAD-GRANT,current manuscript identifier
+S3-REPLICATION-CROSSACCT,S3-REPLICATION,current manuscript identifier
+SECRET-KMS-WILDCARD,SECRET-KMS-WILDCARD-PRINCIPAL,clarify wildcard principal
+TRAIL-KMS-WILDCARD-KEY,TRAIL-KMS-WILDCARD-PRINCIPAL,clarify wildcard principal
+VPC-PEER-ROUTE-SG,VPC-PEERING-REACHABILITY,current manuscript identifier
+LAMBDA-ROLE-LOG-PERMISSIONS-MISSING,LAMBDA-ROLE-LOG-PERM-MISSING,current manuscript identifier
+TRAIL-BUCKET-ACCESS-LOGGING-MISSING,TRAIL-BUCKET-ACCESS-LOG-MISSING,current manuscript identifier

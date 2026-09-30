@@ -1,0 +1,17 @@
+# ReCIR injection template: S3-NOTPRINCIPAL-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NpBucket:
+    Type: AWS::S3::Bucket
+  NpPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref NpBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            NotPrincipal:
+              AWS: 'arn:aws:iam::111111111111:root'
+            Action: 's3:GetObject'
+            Resource: !Sub '${NpBucket.Arn}/*'

@@ -1,0 +1,22 @@
+# ReCIR injection template: IAM-WILDCARD-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  BadPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: bad
+      Roles: [ !Ref AppRole ]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: '*'
+            Resource: '*'
+  AppRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole

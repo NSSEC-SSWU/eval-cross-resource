@@ -1,0 +1,13 @@
+# ReCIR injection template: LAMBDA-ENV-ENCRYPT-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PlainEnvLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      Handler: index.handler
+      Role: 'arn:aws:iam::111111111111:role/lambda'
+      Runtime: python3.12
+      Code: { ZipFile: 'def handler(e,c): pass' }
+      Environment:
+        Variables:
+          DB_HOST: db.internal

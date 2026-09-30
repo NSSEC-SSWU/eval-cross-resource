@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  DbSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: db open
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 3307
+        ToPort: 3307
+        CidrIp: 0.0.0.0/0
+  ExposedDb:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceClass: db.t3.micro
+      Engine: mysql
+      AllocatedStorage: '20'
+      MasterUsername: admin
+      MasterUserPassword: ChangeMe123!
+      VPCSecurityGroups:
+      - Ref: DbSg

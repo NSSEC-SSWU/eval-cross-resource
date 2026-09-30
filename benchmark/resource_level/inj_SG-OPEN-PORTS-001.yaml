@@ -1,0 +1,16 @@
+# ReCIR injection template: SG-OPEN-PORTS-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  SSHOpenSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ssh open
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 3389
+          ToPort: 3389
+          CidrIp: 0.0.0.0/0

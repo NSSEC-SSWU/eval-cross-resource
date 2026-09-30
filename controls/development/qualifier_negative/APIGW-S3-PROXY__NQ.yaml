@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development qualifier-negative: unauthenticated API performs fixed read-only S3 object access'
+Resources:
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: apigateway.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: api-s3
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: arn:aws:s3:::recir-proxy-bucket/public-status.json
+  ProxyApi:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: recir-s3-proxy-api
+  ProxyResource:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId:
+        Ref: ProxyApi
+      ParentId:
+        Fn::GetAtt: ProxyApi.RootResourceId
+      PathPart: status
+  ProxyMethod:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId:
+        Ref: ProxyApi
+      ResourceId:
+        Ref: ProxyResource
+      HttpMethod: GET
+      AuthorizationType: NONE
+      Integration:
+        Type: AWS
+        IntegrationHttpMethod: GET
+        Credentials:
+          Fn::GetAtt: ApiRole.Arn
+        Uri: arn:aws:apigateway:us-east-1:s3:path/recir-proxy-bucket/public-status.json

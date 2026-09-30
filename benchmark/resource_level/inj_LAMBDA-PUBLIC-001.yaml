@@ -1,0 +1,10 @@
+# ReCIR injection template: LAMBDA-PUBLIC-001
+# Lambda permission wildcard principal
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PubPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: 'arn:aws:lambda:us-east-1:111111111111:function:f'
+      Action: 'lambda:InvokeFunction'
+      Principal: '*'

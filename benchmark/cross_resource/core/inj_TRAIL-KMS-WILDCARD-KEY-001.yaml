@@ -1,0 +1,22 @@
+# ReCIR injection template: TRAIL-KMS-WILDCARD-KEY-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  LogBucket:
+    Type: AWS::S3::Bucket
+  OpenKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: cloudtrail log key
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: 'kms:*'
+            Resource: '*'
+  KmsTrail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      S3BucketName: !Ref LogBucket
+      IsLogging: true
+      KMSKeyId: !Ref OpenKey

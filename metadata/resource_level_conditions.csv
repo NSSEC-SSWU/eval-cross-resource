@@ -1,0 +1,47 @@
+condition_id,category,condition,benchmark_file
+APIGW-LOGGING-DISABLED,Logging / audit,API Gateway stage lacks access logging configuration.,benchmark/resource_level/inj_APIGW-LOGGING-DISABLED-001.yaml
+APIGW-NOAUTH,Public / no-auth access,API Gateway method uses AuthorizationType NONE.,benchmark/resource_level/inj_APIGW-NOAUTH-001.yaml
+CLOUDFRONT-LOG-DISABLED,Logging / audit,CloudFront distribution lacks access logging.,benchmark/resource_level/inj_CLOUDFRONT-LOG-DISABLED-001.yaml
+CLOUDWATCH-LOG-RETENTION,Logging / audit,CloudWatch LogGroup lacks an explicit retention period.,benchmark/resource_level/inj_CLOUDWATCH-LOG-RETENTION-001.yaml
+COGNITO-UNAUTH,Public / no-auth access,Cognito identity pool allows unauthenticated identities.,benchmark/resource_level/inj_COGNITO-UNAUTH-001.yaml
+EBS-VOLUME-ENCRYPT,Encryption / KMS,EBS volume encryption is disabled.,benchmark/resource_level/inj_EBS-VOLUME-ENCRYPT-001.yaml
+EC2-IMDSV1,IAM / privilege,EC2 instance permits IMDSv1 because metadata tokens are optional.,benchmark/resource_level/inj_EC2-IMDSV1-001.yaml
+EC2-USERDATA-SECRET,Hardcoded secrets,EC2 UserData contains a static credential or secret value.,benchmark/resource_level/inj_EC2-USERDATA-SECRET-001.yaml
+ECR-PUBLIC-POLICY,Public / no-auth access,ECR repository policy permits public or wildcard pull access.,benchmark/resource_level/inj_ECR-PUBLIC-POLICY-001.yaml
+ELB-LOG,Logging / audit,Load balancer access logging is disabled.,benchmark/resource_level/inj_ELB-LOG-001.yaml
+IAM-CRED-EXPOSURE,IAM / privilege,IAM policy grants broadly scoped credential-creation or federation capabilities.,benchmark/resource_level/inj_IAM-CRED-EXPOSURE-001.yaml
+IAM-DATA-EXFIL,IAM / privilege,IAM policy grants broadly scoped data-read or exfiltration permissions.,benchmark/resource_level/inj_IAM-DATA-EXFIL-001.yaml
+IAM-NOTACTION,IAM / privilege,IAM Allow statement uses NotAction.,benchmark/resource_level/inj_IAM-NOTACTION-001.yaml
+IAM-NOTRESOURCE,IAM / privilege,IAM Allow statement uses NotResource.,benchmark/resource_level/inj_IAM-NOTRESOURCE-001.yaml
+IAM-PERM-MGMT,IAM / privilege,IAM policy grants broadly scoped permission-management actions.,benchmark/resource_level/inj_IAM-PERM-MGMT-001.yaml
+IAM-PRIVESC-PERM,IAM / privilege,IAM policy grants actions that can enable privilege escalation.,benchmark/resource_level/inj_IAM-PRIVESC-PERM-001.yaml
+IAM-TRUST-WILDCARD,IAM / privilege,IAM role trust policy contains a wildcard principal.,benchmark/resource_level/inj_IAM-TRUST-WILDCARD-001.yaml
+IAM-USER-INLINE,IAM / privilege,IAM user has a directly attached inline policy.,benchmark/resource_level/inj_IAM-USER-INLINE-001.yaml
+IAM-WILDCARD,IAM / privilege,IAM policy grants wildcard Action and wildcard Resource.,benchmark/resource_level/inj_IAM-WILDCARD-001.yaml
+IAM-WRITE-ACCESS,IAM / privilege,IAM policy grants broadly scoped write or destructive permissions.,benchmark/resource_level/inj_IAM-WRITE-ACCESS-001.yaml
+KMS-KEY-ROTATION,Encryption / KMS,KMS key automatic rotation is disabled.,benchmark/resource_level/inj_KMS-KEY-ROTATION-001.yaml
+KMS-WILDCARD-PRINCIPAL,Encryption / KMS,KMS key policy grants access to a wildcard principal.,benchmark/resource_level/inj_KMS-WILDCARD-PRINCIPAL-001.yaml
+LAMBDA-ENV-ENCRYPT,Encryption / KMS,Lambda environment variables do not specify a customer-managed KMS key.,benchmark/resource_level/inj_LAMBDA-ENV-ENCRYPT-001.yaml
+LAMBDA-PUBLIC,Public / no-auth access,Lambda permission allows invocation by a wildcard principal.,benchmark/resource_level/inj_LAMBDA-PUBLIC-001.yaml
+LAMBDA-SECRET,Hardcoded secrets,Lambda environment variables contain a credential or secret value.,benchmark/resource_level/inj_LAMBDA-SECRET-001.yaml
+LAMBDA-URL-NOAUTH,Public / no-auth access,Lambda function URL uses AuthType NONE.,benchmark/resource_level/inj_LAMBDA-URL-NOAUTH-001.yaml
+NACL-OPEN,Network exposure,Network ACL ingress allows traffic from 0.0.0.0/0.,benchmark/resource_level/inj_NACL-OPEN-001.yaml
+RDS-ENCRYPT,Encryption / KMS,RDS storage encryption is disabled.,benchmark/resource_level/inj_RDS-ENCRYPT-001.yaml
+RDS-PUBLIC,Network exposure,RDS resource is configured with PubliclyAccessible set to true.,benchmark/resource_level/inj_RDS-PUBLIC-001.yaml
+ROUTE-PUBLIC,Network exposure,Route table contains a default 0.0.0.0/0 route to an Internet Gateway.,benchmark/resource_level/inj_ROUTE-PUBLIC-001.yaml
+S3-ENCRYPT,Encryption / KMS,S3 bucket lacks default server-side encryption.,benchmark/resource_level/inj_S3-ENCRYPT-001.yaml
+S3-LIFECYCLE,Config hygiene,S3 bucket lacks a lifecycle configuration.,benchmark/resource_level/inj_S3-LIFECYCLE-001.yaml
+S3-LOG,Logging / audit,S3 bucket lacks server access logging.,benchmark/resource_level/inj_S3-LOG-001.yaml
+S3-NOTPRINCIPAL,S3 exposure,S3 bucket policy contains an Allow statement using NotPrincipal.,benchmark/resource_level/inj_S3-NOTPRINCIPAL-001.yaml
+S3-PUBLIC-POLICY,S3 exposure,S3 bucket policy permits public read access.,benchmark/resource_level/inj_S3-PUBLIC-POLICY-001.yaml
+S3-PUBLIC-WRITE,S3 exposure,S3 bucket policy permits public write or delete access.,benchmark/resource_level/inj_S3-PUBLIC-WRITE-001.yaml
+S3-VERSION,Config hygiene,S3 bucket versioning is not enabled.,benchmark/resource_level/inj_S3-VERSION-001.yaml
+SECRET-KMS,Encryption / KMS,Secrets Manager secret does not specify a customer-managed KMS key.,benchmark/resource_level/inj_SECRET-KMS-001.yaml
+SG-OPEN,Network exposure,Security group exposes a database port to the world.,benchmark/resource_level/inj_SG-OPEN-001.yaml
+SG-OPEN-PORTS,Network exposure,Security group exposes administrative ports such as SSH or RDP to the world.,benchmark/resource_level/inj_SG-OPEN-PORTS-001.yaml
+SG-PORT-RANGE,Config hygiene,Security group ingress permits an overly broad port range.,benchmark/resource_level/inj_SG-PORT-RANGE-001.yaml
+SSM-PARAM-SECRET,Hardcoded secrets,Plaintext SSM String parameter contains a credential-like value.,benchmark/resource_level/inj_SSM-PARAM-SECRET-001.yaml
+SUBNET-PUBLICIP,Network exposure,Subnet enables automatic public IP assignment with MapPublicIpOnLaunch.,benchmark/resource_level/inj_SUBNET-PUBLICIP-001.yaml
+TRAIL-DISABLED,Logging / audit,CloudTrail trail has logging disabled.,benchmark/resource_level/inj_TRAIL-DISABLED-001.yaml
+TRAIL-KMS-ENCRYPT,Encryption / KMS,CloudTrail trail does not specify a KMS key for log encryption.,benchmark/resource_level/inj_TRAIL-KMS-ENCRYPT-001.yaml
+TRAIL-LOG-VALIDATION,Logging / audit,CloudTrail log file validation is disabled.,benchmark/resource_level/inj_TRAIL-LOG-VALIDATION-001.yaml

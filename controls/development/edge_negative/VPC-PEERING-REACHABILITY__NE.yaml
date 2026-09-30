@@ -1,0 +1,76 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development edge-negative: peer route table is associated with OtherSubnet, not backend subnet; risky-looking SG remains unrelated'
+Resources:
+  LocalVpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+  LocalSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+      CidrBlock: 10.0.1.0/24
+  Peer:
+    Type: AWS::EC2::VPCPeeringConnection
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+      PeerVpcId: vpc-0peer5678
+  PeerRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+  PeerRouteAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: OtherSubnet
+      RouteTableId:
+        Ref: PeerRouteTable
+  PeerRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId:
+        Ref: PeerRouteTable
+      DestinationCidrBlock: 10.1.0.0/16
+      VpcPeeringConnectionId:
+        Ref: Peer
+  PeerSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: admits peer CIDR to SSH
+      VpcId:
+        Ref: LocalVpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 22
+        ToPort: 22
+        CidrIp: 10.1.0.0/16
+  BackendInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-12345678
+      InstanceType: t3.micro
+      SubnetId:
+        Ref: LocalSubnet
+      SecurityGroupIds:
+      - Ref: PeerSg
+  OtherSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+      CidrBlock: 10.0.2.0/24
+  UnrelatedOpenSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: unrelated open sg
+      VpcId:
+        Ref: LocalVpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 443
+        ToPort: 443
+        CidrIp: 0.0.0.0/0

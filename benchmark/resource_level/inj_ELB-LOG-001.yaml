@@ -1,0 +1,11 @@
+# ReCIR injection template: ELB-LOG-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: recir-alb
+      Subnets: [ subnet-11111111, subnet-22222222 ]
+      LoadBalancerAttributes:
+        - Key: access_logs.s3.enabled
+          Value: 'false'

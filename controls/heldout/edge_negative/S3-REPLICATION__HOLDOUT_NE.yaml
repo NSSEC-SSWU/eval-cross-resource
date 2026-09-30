@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CROSS relation: S3 bucket replicates objects to a bucket in an EXTERNAL
+  account'
+Resources:
+  ReplRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: s3.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: repl
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - s3:ReplicateObject
+            - s3:ReplicateDelete
+            Resource: arn:aws:s3:::recir-external-999888777666-bucket/*
+  SourceBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-repl-source-bucket
+      VersioningConfiguration:
+        Status: Enabled
+      ReplicationConfiguration:
+        Role:
+          Fn::GetAtt: ReplRole.Arn
+        Rules:
+        - Status: Enabled
+          Prefix: ''
+          Destination:
+            Bucket:
+              Fn::GetAtt:
+              - LocalDestination
+              - Arn
+  LocalDestination:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: heldout-local-replica

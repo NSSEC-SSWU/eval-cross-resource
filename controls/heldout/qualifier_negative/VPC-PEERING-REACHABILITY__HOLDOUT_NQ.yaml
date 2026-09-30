@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'M1-qualified CROSS relation: a peered CIDR is routed to a subnet whose
+  backend SG admits that peer on sensitive ports'
+Resources:
+  LocalVpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+  LocalSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+      CidrBlock: 10.0.1.0/24
+  Peer:
+    Type: AWS::EC2::VPCPeeringConnection
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+      PeerVpcId: vpc-0peer5678
+  PeerRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: LocalVpc
+  PeerRouteAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: LocalSubnet
+      RouteTableId:
+        Ref: PeerRouteTable
+  PeerRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId:
+        Ref: PeerRouteTable
+      DestinationCidrBlock: 10.1.0.0/16
+      VpcPeeringConnectionId:
+        Ref: Peer
+  PeerSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: admits peer CIDR to SSH
+      VpcId:
+        Ref: LocalVpc
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 12345
+        ToPort: 12345
+        CidrIp: 10.1.0.0/16
+  BackendInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-12345678
+      InstanceType: t3.micro
+      SubnetId:
+        Ref: LocalSubnet
+      SecurityGroupIds:
+      - Ref: PeerSg

@@ -1,0 +1,52 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development qualifier-negative: private S3 bucket still invokes a least-privilege Lambda'
+Resources:
+  UploadBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-public-upload-bucket
+      NotificationConfiguration:
+        LambdaConfigurations:
+        - Event: s3:ObjectCreated:*
+          Function:
+            Fn::GetAtt: TriggeredFn.Arn
+  TriggeredFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: recir-triggered-fn
+      Runtime: python3.12
+      Handler: index.handler
+      Role:
+        Fn::GetAtt:
+        - EventRole
+        - Arn
+      Code:
+        ZipFile: "def handler(e, c):\n    return 'ok'\n"
+  InvokePerm:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName:
+        Ref: TriggeredFn
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceArn: arn:aws:s3:::recir-public-upload-bucket
+  EventRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: minimal-logs
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource: arn:aws:logs:us-east-1:111122223333:log-group:/aws/lambda/example:*

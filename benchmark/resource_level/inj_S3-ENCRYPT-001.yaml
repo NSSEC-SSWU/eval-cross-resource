@@ -1,0 +1,7 @@
+# ReCIR injection template: S3-ENCRYPT-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  UnencBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-unencrypted-bucket

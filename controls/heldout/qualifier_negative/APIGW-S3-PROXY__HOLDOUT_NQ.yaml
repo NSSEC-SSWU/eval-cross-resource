@@ -1,0 +1,53 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'M1-qualified CROSS relation: unauthenticated API exposes attacker-selected
+  object reads from an S3 bucket'
+Resources:
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: apigateway.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: api-s3
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: arn:aws:s3:::recir-proxy-bucket/*
+  ProxyApi:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: recir-s3-proxy-api
+  ProxyResource:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId:
+        Ref: ProxyApi
+      ParentId:
+        Fn::GetAtt: ProxyApi.RootResourceId
+      PathPart: '{key}'
+  ProxyMethod:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId:
+        Ref: ProxyApi
+      ResourceId:
+        Ref: ProxyResource
+      HttpMethod: GET
+      AuthorizationType: AWS_IAM
+      RequestParameters:
+        method.request.path.key: true
+      Integration:
+        Type: AWS
+        IntegrationHttpMethod: GET
+        Credentials:
+          Fn::GetAtt: ApiRole.Arn
+        Uri: arn:aws:apigateway:us-east-1:s3:path/recir-proxy-bucket/{key}
+        RequestParameters:
+          integration.request.path.key: method.request.path.key

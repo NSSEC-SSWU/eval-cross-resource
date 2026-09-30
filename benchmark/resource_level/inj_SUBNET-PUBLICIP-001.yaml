@@ -1,0 +1,13 @@
+# ReCIR injection template: SUBNET-PUBLICIP-001
+# Subnet MapPublicIpOnLaunch=true
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  Vpc3:
+    Type: AWS::EC2::VPC
+    Properties: { CidrBlock: 10.2.0.0/16 }
+  PubSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc3
+      CidrBlock: 10.2.1.0/24
+      MapPublicIpOnLaunch: true

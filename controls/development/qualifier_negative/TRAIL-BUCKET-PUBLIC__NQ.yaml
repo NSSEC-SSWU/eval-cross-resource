@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  TrailBucket:
+    Type: AWS::S3::Bucket
+  TrailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket:
+        Ref: TrailBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: cloudtrail.amazonaws.com
+          Action: s3:PutObject
+          Resource:
+            Fn::Sub: ${TrailBucket.Arn}/*
+          Condition:
+            StringEquals:
+              s3:x-amz-acl: bucket-owner-full-control
+  AuditTrail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      S3BucketName:
+        Ref: TrailBucket
+      IsLogging: true
+Description: 'Development qualifier-negative: CloudTrail still delivers to bucket, but bucket policy is restricted to CloudTrail service'

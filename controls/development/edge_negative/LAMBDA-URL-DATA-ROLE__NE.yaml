@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development edge-negative: public URL points to SafeFn; broad-data PublicFn remains disconnected'
+Resources:
+  DataRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: broad-s3-read
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: arn:aws:s3:::*
+  PublicFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: recir-public-data-fn
+      Runtime: python3.12
+      Handler: index.handler
+      Role:
+        Fn::GetAtt: DataRole.Arn
+      Code:
+        ZipFile: "def handler(e, c):\n    return 'ok'\n"
+  FnUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn:
+        Ref: SafeFn
+      AuthType: NONE
+  SafeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: minimal-logs
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource: arn:aws:logs:us-east-1:111122223333:log-group:/aws/lambda/example:*
+  SafeFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: dev-safe-url-fn
+      Runtime: python3.12
+      Handler: index.handler
+      Role:
+        Fn::GetAtt:
+        - SafeRole
+        - Arn
+      Code:
+        ZipFile: "def handler(e, c):\n    return 'ok'\n"

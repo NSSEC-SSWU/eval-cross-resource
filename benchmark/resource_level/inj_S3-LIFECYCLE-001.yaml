@@ -1,0 +1,7 @@
+# ReCIR injection template: S3-LIFECYCLE-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NoLifeBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-nolifecycle-bucket

@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'M1-qualified CROSS relation: internet-facing ALB reaches an independently
+  exposed backend'
+Resources:
+  PublicAlb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Name: recir-public-alb
+      Scheme: internet-facing
+      Type: application
+      Subnets:
+      - subnet-11111111
+      - subnet-22222222
+      SecurityGroups:
+      - Ref: AlbSg
+  AlbSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: alb sg
+      VpcId: vpc-0abc1234
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 80
+        ToPort: 80
+        CidrIp: 0.0.0.0/0
+  BackendSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: backend independently exposed
+      VpcId: vpc-0abc1234
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 8080
+        ToPort: 8080
+        CidrIp: 0.0.0.0/0
+  BackendInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-12345678
+      InstanceType: t3.micro
+      NetworkInterfaces:
+      - DeviceIndex: '0'
+        AssociatePublicIpAddress: true
+        SubnetId: subnet-11111111
+        GroupSet:
+        - Ref: BackendSg
+  BackendTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: vpc-0abc1234
+      Protocol: HTTP
+      Port: 8080
+      Targets:
+      - Id:
+          Ref: BackendInstance
+        Port: 8080
+  PublicListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn:
+        Ref: PublicAlb
+      Port: 80
+      Protocol: HTTP
+      DefaultActions:
+      - Type: forward
+        TargetGroupArn:
+          Ref: SafeTargetGroup
+  SafeTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: vpc-0abc1234
+      Protocol: HTTP
+      Port: 8080
+      Targets:
+      - Id:
+          Ref: SafeBackend
+        Port: 8080
+  SafeBackendSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: heldout safe backend
+      VpcId: vpc-0abc1234
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 8080
+        ToPort: 8080
+        SourceSecurityGroupId:
+          Ref: AlbSg
+  SafeBackend:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-12345678
+      InstanceType: t3.micro
+      NetworkInterfaces:
+      - DeviceIndex: '0'
+        AssociatePublicIpAddress: false
+        SubnetId: subnet-11111111
+        GroupSet:
+        - Ref: SafeBackendSg

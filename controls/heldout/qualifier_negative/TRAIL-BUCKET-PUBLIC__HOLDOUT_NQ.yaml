@@ -1,0 +1,24 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  TrailBucket:
+    Type: AWS::S3::Bucket
+  TrailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket:
+        Ref: TrailBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            AWS: arn:aws:iam::111122223333:role/AuditReader
+          Action: s3:GetObject
+          Resource:
+            Fn::Sub: ${TrailBucket.Arn}/*
+  AuditTrail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      S3BucketName:
+        Ref: TrailBucket
+      IsLogging: true

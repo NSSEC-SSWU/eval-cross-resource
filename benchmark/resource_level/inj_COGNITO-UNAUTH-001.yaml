@@ -1,0 +1,7 @@
+# ReCIR injection template: COGNITO-UNAUTH-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  Pool:
+    Type: AWS::Cognito::IdentityPool
+    Properties:
+      AllowUnauthenticatedIdentities: true

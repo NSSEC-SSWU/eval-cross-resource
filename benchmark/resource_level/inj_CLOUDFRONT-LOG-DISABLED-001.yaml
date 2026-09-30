@@ -1,0 +1,16 @@
+# ReCIR injection template: CLOUDFRONT-LOG-DISABLED-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NoLogDist:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultCacheBehavior:
+          TargetOriginId: origin1
+          ViewerProtocolPolicy: allow-all
+          ForwardedValues: { QueryString: false }
+        Origins:
+          - Id: origin1
+            DomainName: example.s3.amazonaws.com
+            S3OriginConfig: { OriginAccessIdentity: '' }

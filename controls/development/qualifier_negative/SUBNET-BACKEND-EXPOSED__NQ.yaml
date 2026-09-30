@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development qualifier-negative: backend remains in public-routed subnet with public IP, but ingress is VPC-restricted'
+Resources:
+  Vpc4:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.3.0.0/16
+  Igw4:
+    Type: AWS::EC2::InternetGateway
+  IgwAttach4:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId:
+        Ref: Vpc4
+      InternetGatewayId:
+        Ref: Igw4
+  ExpSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId:
+        Ref: Vpc4
+      CidrBlock: 10.3.1.0/24
+      MapPublicIpOnLaunch: true
+  Rt4:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId:
+        Ref: Vpc4
+  Route4:
+    Type: AWS::EC2::Route
+    DependsOn: IgwAttach4
+    Properties:
+      RouteTableId:
+        Ref: Rt4
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: Igw4
+  Assoc4:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId:
+        Ref: ExpSubnet
+      RouteTableId:
+        Ref: Rt4
+  BackendSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: world-open backend
+      VpcId:
+        Ref: Vpc4
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 8080
+        ToPort: 8080
+        CidrIp: 10.3.0.0/16
+  BackendInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-12345678
+      InstanceType: t3.micro
+      NetworkInterfaces:
+      - DeviceIndex: '0'
+        AssociatePublicIpAddress: true
+        SubnetId:
+          Ref: ExpSubnet
+        GroupSet:
+        - Ref: BackendSg

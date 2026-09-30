@@ -1,0 +1,16 @@
+# ReCIR injection template: S3-PUBLIC-WRITE-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  WBucket:
+    Type: AWS::S3::Bucket
+  WPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: [ 's3:PutObject', 's3:DeleteObject' ]
+            Resource: !Sub '${WBucket.Arn}/*'

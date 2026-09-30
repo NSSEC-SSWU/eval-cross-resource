@@ -1,0 +1,14 @@
+# ReCIR injection template: KMS-WILDCARD-PRINCIPAL-001
+# KMS key policy wildcard principal
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  OpenKey:
+    Type: AWS::KMS::Key
+    Properties:
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: 'kms:*'
+            Resource: '*'

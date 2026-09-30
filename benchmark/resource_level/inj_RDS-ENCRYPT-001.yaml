@@ -1,0 +1,13 @@
+# ReCIR injection template: RDS-ENCRYPT-001
+# RDS StorageEncrypted=false
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  UnencDb:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceClass: db.t3.micro
+      Engine: mysql
+      AllocatedStorage: '20'
+      MasterUsername: admin
+      MasterUserPassword: ChangeMe123!
+      StorageEncrypted: false

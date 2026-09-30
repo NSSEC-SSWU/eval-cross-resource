@@ -1,0 +1,13 @@
+# ReCIR injection template: RDS-PUBLIC-001
+# RDS PubliclyAccessible=true
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PubDb:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceClass: db.t3.micro
+      Engine: mysql
+      AllocatedStorage: '20'
+      MasterUsername: admin
+      MasterUserPassword: ChangeMe123!
+      PubliclyAccessible: true

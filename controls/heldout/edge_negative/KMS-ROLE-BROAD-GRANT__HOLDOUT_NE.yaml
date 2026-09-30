@@ -1,0 +1,46 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CROSS relation: KMS key policy grants Decrypt to a broadly-assumable
+  IAM role'
+Resources:
+  BroadRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            AWS: '*'
+          Action: sts:AssumeRole
+  GrantKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: recir key granting decrypt to broad role
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+        - Sid: Root
+          Effect: Allow
+          Principal:
+            AWS: arn:aws:iam::111122223333:root
+          Action: kms:*
+          Resource: '*'
+        - Sid: GrantToBroadRole
+          Effect: Allow
+          Principal:
+            AWS: arn:aws:iam::111122223333:role/SafeRole
+          Action:
+          - kms:Decrypt
+          - kms:GenerateDataKey
+          Resource: '*'
+  SafeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole

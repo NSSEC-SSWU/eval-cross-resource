@@ -1,0 +1,33 @@
+set,pattern_id,condition,relevant_relation
+core,ELB-PUBLIC-BACKEND,Public load balancer reaches a backend,ELB/listener/target group -> backend
+core,APIGW-LAMBDA-PUBLIC-PATH,Unauthenticated API path invokes Lambda,API method/integration -> Lambda permission/function
+core,IAM-PRIVESC-PATH,Principal or resource reaches a privileged IAM role,caller permission -> privileged role
+core,EC2-IAM-PRIVESC-PATH,EC2 obtains privileges through instance profile and role,EC2 -> instance profile -> role -> policy
+core,S3-REPLICATION,S3 replication reaches a destination bucket/account,source bucket -> replication role/config -> destination
+core,KMS-ROLE-BROAD-GRANT,Broad KMS permission is linked to an IAM role,KMS grant/key policy -> IAM role
+core,SUBNET-BACKEND-EXPOSED,Internet-routed subnet contains a backend,subnet/route table/IGW -> backend
+core,COGNITO-IAM-PRIVESC,Cognito identity path reaches privileged IAM,identity pool -> role attachment -> role/policy
+core,S3-EVENT-LAMBDA,S3 event invokes a Lambda function,bucket notification -> Lambda permission/function
+core,SECRET-KMS-WILDCARD-PRINCIPAL,Secret uses a KMS key with broadly scoped principal,secret -> KMS key -> key policy principal
+core,CLOUDFRONT-S3-PUBLIC-ORIGIN,CloudFront uses a public S3 origin,distribution origin -> S3 public exposure
+core,LAMBDA-URL-DATA-ROLE,Public Lambda URL reaches a data-access role,Lambda URL -> function -> execution role/policy
+core,APIGW-S3-PROXY,Public API Gateway path proxies S3 access,API method/integration -> S3 action/bucket
+core,RDS-SG-EXPOSED,RDS is attached to a security group exposing the DB port,RDS -> security group -> public ingress
+core,VPC-PEERING-REACHABILITY,Peering route and SG jointly permit cross-VPC reachability,peering route -> peer CIDR -> SG ingress
+core,TRAIL-BUCKET-PUBLIC,CloudTrail delivers logs to a public S3 bucket,trail -> log bucket -> public policy/ACL
+core,TRAIL-KMS-WILDCARD-PRINCIPAL,CloudTrail uses KMS with broadly scoped principal,trail -> KMS key -> key policy principal
+probe,APPSYNC-WAF-MISSING,AppSync API lacks WAF association,GraphQL API-WebACL association absent
+probe,SAGEMAKER-BROAD-ROLE,SageMaker notebook uses an overly broad IAM role,notebook -> IAM role/trust policy
+probe,RDS-PARAMGROUP-TLS-NOT-REQUIRED,RDS parameter group does not require TLS,RDS -> parameter group -> TLS setting
+probe,LAMBDA-URL-BROAD-CORS,Lambda URL permits broad CORS,function URL -> CORS configuration
+probe,VPC-FLOWLOG-MISSING,VPC lacks FlowLog association,VPC-FlowLog association absent
+probe,LAMBDA-ROLE-LOG-PERM-MISSING,Lambda role lacks logging permissions,Lambda -> role -> logging permission absent
+probe,EMR-SECCONFIG-MISSING,EMR cluster lacks security configuration,EMR-SecurityConfiguration binding absent
+probe,ALB-WAF-MISSING,ALB lacks WAF association,ALB-WebACL association absent
+probe,APIGW-AUTHORIZER-MISSING,API Gateway lacks authorizer,API method/API-authorizer binding absent
+probe,APIGW-WAF-MISSING,API Gateway lacks WAF association,API stage/API-WebACL association absent
+probe,EC2-SG-SENSITIVE-PORT,EC2 security group exposes a sensitive port,EC2 -> security group -> public ingress
+probe,ELB-SG-SENSITIVE-PORT,ELB security group exposes a sensitive port,ELB -> security group -> public ingress
+probe,VPC-NETWORK-FIREWALL-MISSING,VPC lacks Network Firewall protection,VPC-firewall protection binding absent
+probe,TRAIL-BUCKET-ACCESS-LOG-MISSING,Trail bucket lacks server access logging,trail -> bucket -> logging configuration absent
+probe,SHIELD-ADVANCED-MISSING,Protected resource lacks Shield Advanced,resource-Shield protection association absent

@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Controlled cross-resource target for CKV2_AWS_33.
+Resources:
+  GraphQLApi:
+    Type: AWS::AppSync::GraphQLApi
+    Properties:
+      Name: ControlledGraphQLApi
+      AuthenticationType: AWS_IAM
+
+  WebACL:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: ControlledWebACL
+      Scope: REGIONAL
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        CloudWatchMetricsEnabled: true
+        MetricName: controlled-web-acl
+        SampledRequestsEnabled: true
+      Rules: []

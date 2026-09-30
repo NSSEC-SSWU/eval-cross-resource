@@ -1,0 +1,12 @@
+# ReCIR injection template: SG-PORT-RANGE-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  RangeSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: port range
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 1000
+          ToPort: 2000
+          CidrIp: 10.0.0.0/8

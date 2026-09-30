@@ -1,0 +1,78 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CROSS relation: public-writable S3 bucket triggers a Lambda on ObjectCreated'
+Resources:
+  UploadBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-public-upload-bucket
+  OpenPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket:
+        Ref: UploadBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal: '*'
+          Action: s3:PutObject
+          Resource: arn:aws:s3:::recir-public-upload-bucket/*
+  TriggeredFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: recir-triggered-fn
+      Runtime: python3.12
+      Handler: index.handler
+      Role: arn:aws:iam::111122223333:role/recir-fn-role
+      Code:
+        ZipFile: "def handler(e, c):\n    return 'ok'\n"
+  InvokePerm:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName:
+        Ref: SafeFn
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceArn: arn:aws:s3:::heldout-private-trigger
+  SafeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: heldout-minimal
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource: arn:aws:logs:us-east-1:111122223333:log-group:/aws/lambda/heldout:*
+  SafeFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Code:
+        ZipFile: 'def handler(e,c): return ''ok'''
+      Role:
+        Fn::GetAtt:
+        - SafeRole
+        - Arn
+  PrivateTriggerBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: heldout-private-trigger
+      NotificationConfiguration:
+        LambdaConfigurations:
+        - Event: s3:ObjectCreated:*
+          Function:
+            Fn::GetAtt:
+            - SafeFn
+            - Arn

@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Resources:
+  UnsafeEMRCluster:
+    Type: AWS::EMR::Cluster
+    Properties:
+      Name: UnsafeEMRCluster
+      ReleaseLabel: emr-6.15.0
+      Applications:
+        - Name: Spark
+      Instances:
+        KeepJobFlowAliveWhenNoSteps: true
+        MasterInstanceGroup:
+          InstanceCount: 1
+          InstanceType: m5.xlarge
+          Market: ON_DEMAND
+          Name: Master
+        CoreInstanceGroup:
+          InstanceCount: 1
+          InstanceType: m5.xlarge
+          Market: ON_DEMAND
+          Name: Core
+      JobFlowRole: EMR_EC2_DefaultRole
+      ServiceRole: EMR_DefaultRole
+      VisibleToAllUsers: true

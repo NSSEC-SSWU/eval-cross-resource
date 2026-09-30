@@ -1,0 +1,16 @@
+# ReCIR injection template: IAM-USER-INLINE-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  BadUser:
+    Type: AWS::IAM::User
+  UserPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: direct
+      Users: [ !Ref BadUser ]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: 'arn:aws:s3:::b/*'

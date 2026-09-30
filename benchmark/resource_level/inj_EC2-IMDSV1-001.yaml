@@ -1,0 +1,10 @@
+# ReCIR injection template: EC2-IMDSV1-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  ImdsInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-12345678
+      InstanceType: t3.micro
+      MetadataOptions:
+        HttpTokens: optional

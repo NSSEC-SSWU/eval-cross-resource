@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development qualifier-negative: replication remains but destination is a local controlled bucket'
+Resources:
+  ReplRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: s3.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: repl
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - s3:ReplicateObject
+            - s3:ReplicateDelete
+            Resource: arn:aws:s3:::dev-local-replica-bucket/*
+  SourceBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-repl-source-bucket
+      VersioningConfiguration:
+        Status: Enabled
+      ReplicationConfiguration:
+        Role:
+          Fn::GetAtt: ReplRole.Arn
+        Rules:
+        - Status: Enabled
+          Prefix: ''
+          Destination:
+            Bucket:
+              Fn::GetAtt:
+              - DestinationBucket
+              - Arn
+  DestinationBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: dev-local-replica-bucket

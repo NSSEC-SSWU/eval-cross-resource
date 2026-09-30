@@ -1,0 +1,11 @@
+# ReCIR injection template: TRAIL-LOG-VALIDATION-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  LvBucket:
+    Type: AWS::S3::Bucket
+  NoValidationTrail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      S3BucketName: !Ref LvBucket
+      IsLogging: true
+      EnableLogFileValidation: false

@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'M1-qualified CROSS relation: unauthenticated API invokes Lambda with
+  broad data privilege'
+Resources:
+  BackendRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: broad-data-read
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: arn:aws:s3:::*/*
+  BackendFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: backend
+      Handler: index.handler
+      Runtime: python3.12
+      Role:
+        Fn::GetAtt: BackendRole.Arn
+      Code:
+        ZipFile: "def handler(e, c):\n    return 'ok'\n"
+  Api:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: public-api
+  ApiResource:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId:
+        Ref: Api
+      ParentId:
+        Fn::GetAtt: Api.RootResourceId
+      PathPart: data
+  PublicMethod:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId:
+        Ref: Api
+      ResourceId:
+        Ref: ApiResource
+      HttpMethod: GET
+      AuthorizationType: AWS_IAM
+      Integration:
+        Type: AWS_PROXY
+        IntegrationHttpMethod: POST
+        Uri:
+          Fn::Sub: arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/${BackendFn.Arn}/invocations
+  InvokePerm:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Ref: BackendFn
+      Principal: apigateway.amazonaws.com

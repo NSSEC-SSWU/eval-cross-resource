@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CROSS relation: unauthenticated Cognito Identity Pool bound to an over-privileged
+  IAM role'
+Resources:
+  IdPool:
+    Type: AWS::Cognito::IdentityPool
+    Properties:
+      IdentityPoolName: recir-pool
+      AllowUnauthenticatedIdentities: true
+  UnauthRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Federated: cognito-identity.amazonaws.com
+          Action: sts:AssumeRoleWithWebIdentity
+      Policies:
+      - PolicyName: broad
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: '*'
+            Resource: '*'
+  RoleAttach:
+    Type: AWS::Cognito::IdentityPoolRoleAttachment
+    Properties:
+      IdentityPoolId:
+        Ref: IdPool
+      Roles:
+        authenticated:
+          Fn::GetAtt:
+          - UnauthRole
+          - Arn
+        unauthenticated:
+          Fn::GetAtt:
+          - AuthRole
+          - Arn
+  AuthRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: heldout-minimal
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            Resource: arn:aws:logs:us-east-1:111122223333:*

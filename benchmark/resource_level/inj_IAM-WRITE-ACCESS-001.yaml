@@ -1,0 +1,22 @@
+# ReCIR injection template: IAM-WRITE-ACCESS-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  WritePolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: write
+      Roles: [ !Ref R5 ]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: [ 's3:PutObject', 's3:DeleteObject', 'ec2:TerminateInstances' ]
+            Resource: '*'
+  R5:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole

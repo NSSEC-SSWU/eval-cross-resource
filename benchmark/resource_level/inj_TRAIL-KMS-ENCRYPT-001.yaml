@@ -1,0 +1,10 @@
+# ReCIR injection template: TRAIL-KMS-ENCRYPT-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  KeBucket:
+    Type: AWS::S3::Bucket
+  UnencryptedTrail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      S3BucketName: !Ref KeBucket
+      IsLogging: true

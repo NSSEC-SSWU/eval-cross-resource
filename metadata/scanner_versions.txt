@@ -1,0 +1,6 @@
+Checkov=3.3.17
+cfn_nag=0.8.10
+Trivy=0.74.0
+KICS=2.1.21
+Snyk=1.1307.2
+CFRipper=1.21.1

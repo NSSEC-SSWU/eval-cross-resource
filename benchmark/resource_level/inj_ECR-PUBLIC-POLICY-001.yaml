@@ -1,0 +1,13 @@
+# ReCIR injection template: ECR-PUBLIC-POLICY-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PublicRepo:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: recir-public-repo
+      RepositoryPolicyText:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: [ 'ecr:GetDownloadUrlForLayer', 'ecr:BatchGetImage' ]

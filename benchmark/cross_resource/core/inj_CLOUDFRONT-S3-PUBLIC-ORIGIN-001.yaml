@@ -1,0 +1,31 @@
+# ReCIR injection template: CLOUDFRONT-S3-PUBLIC-ORIGIN-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  OriginBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: cf-origin-bucket
+  OriginBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref OriginBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: 's3:GetObject'
+            Resource: !Sub '${OriginBucket.Arn}/*'
+  Cdn:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultCacheBehavior:
+          TargetOriginId: s3origin
+          ViewerProtocolPolicy: allow-all
+        Origins:
+          - Id: s3origin
+            DomainName: !GetAtt OriginBucket.RegionalDomainName
+            S3OriginConfig:
+              OriginAccessIdentity: ''

@@ -1,0 +1,22 @@
+# ReCIR injection template: IAM-PRIVESC-PERM-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PrivescPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: privesc
+      Roles: [ !Ref R ]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: [ 'iam:PassRole', 'iam:CreatePolicyVersion', 'iam:AttachRolePolicy' ]
+            Resource: '*'
+  R:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole

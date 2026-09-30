@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development edge-negative: unauthenticated pool is attached to SafeUnauthRole; broad UnauthRole remains disconnected'
+Resources:
+  IdPool:
+    Type: AWS::Cognito::IdentityPool
+    Properties:
+      IdentityPoolName: recir-pool
+      AllowUnauthenticatedIdentities: true
+  UnauthRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Federated: cognito-identity.amazonaws.com
+          Action: sts:AssumeRoleWithWebIdentity
+      Policies:
+      - PolicyName: broad
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action: '*'
+            Resource: '*'
+  RoleAttach:
+    Type: AWS::Cognito::IdentityPoolRoleAttachment
+    Properties:
+      IdentityPoolId:
+        Ref: IdPool
+      Roles:
+        unauthenticated:
+          Fn::GetAtt:
+          - SafeUnauthRole
+          - Arn
+  SafeUnauthRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Federated: cognito-identity.amazonaws.com
+          Action: sts:AssumeRoleWithWebIdentity
+      Policies:
+      - PolicyName: minimal-logs
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource: arn:aws:logs:us-east-1:111122223333:log-group:/aws/lambda/example:*

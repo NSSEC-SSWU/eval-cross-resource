@@ -1,0 +1,7 @@
+# ReCIR injection template: S3-VERSION-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NoVerBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recir-noversion-bucket

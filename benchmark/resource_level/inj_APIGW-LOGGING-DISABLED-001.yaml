@@ -1,0 +1,12 @@
+# ReCIR injection template: APIGW-LOGGING-DISABLED-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  LogApi:
+    Type: AWS::ApiGateway::RestApi
+    Properties: { Name: recir-log-api }
+  NoLogStage:
+    Type: AWS::ApiGateway::Stage
+    Properties:
+      RestApiId: !Ref LogApi
+      StageName: prod
+      DeploymentId: dummy-deployment

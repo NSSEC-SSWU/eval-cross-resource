@@ -1,0 +1,22 @@
+# ReCIR injection template: IAM-NOTRESOURCE-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NotResourcePolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: notresource-bypass
+      Roles: [ !Ref NrRole ]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: 's3:GetObject'
+            NotResource: 'arn:aws:s3:::protected-bucket/*'
+  NrRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole

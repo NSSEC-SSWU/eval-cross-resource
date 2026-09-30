@@ -1,0 +1,17 @@
+# ReCIR injection template: S3-PUBLIC-POLICY-001
+# S3 bucket policy wildcard principal
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PubBucket:
+    Type: AWS::S3::Bucket
+  PubPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PubBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: 's3:GetObject'
+            Resource: !Sub '${PubBucket.Arn}/*'

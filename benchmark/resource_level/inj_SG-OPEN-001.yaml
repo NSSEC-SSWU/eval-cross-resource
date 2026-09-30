@@ -1,0 +1,13 @@
+# ReCIR injection template: SG-OPEN-001
+# 0.0.0.0/0 ingress
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  OpenSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: open to world
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3306
+          ToPort: 3306
+          CidrIp: 0.0.0.0/0

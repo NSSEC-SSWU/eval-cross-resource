@@ -1,0 +1,135 @@
+relation_id,template,pattern,status,evidence,source_group
+1,001__core23__Template_1_AD_2012R2.template,SUBNET-BACKEND-EXPOSED,RISK_QUALIFIED,RDGateway1: Internet-routed subnet PublicSubnet1; explicit EIP binding RDGW1EIP; permissive SG RDGWSecurityGroup,core23
+2,002__core23__core.yml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,MythicalLoadBalancer -> MythicalMonolithTargetGroup -> MythicalMonolithService -> MythicalMonolithTaskDefinition -> EcsServiceRole: privileged action iam:PassRole,core23
+3,003__core23__core.yml,IAM-PRIVESC-PATH,RELATION_ONLY,"EcsServiceRole can PassRole privileged CodePipelineServiceRole, but usable-compute action not established",core23
+4,003__core23__core.yml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,MythicalLoadBalancer -> ClairTargetGroup -> ClairService -> ClairTaskDefinition -> EcsServiceRole: privileged action iam:PassRole,core23
+5,004__core23__core.yml,IAM-PRIVESC-PATH,RELATION_ONLY,"EcsServiceRole can PassRole privileged CodePipelineServiceRole, but usable-compute action not established",core23
+6,005__core23__core.yml,IAM-PRIVESC-PATH,RELATION_ONLY,"EcsServiceRole can PassRole privileged CodePipelineServiceRole, but usable-compute action not established",core23
+7,005__core23__core.yml,COGNITO-IAM-PRIVESC,RELATION_ONLY,"unauthenticated Cognito identities reach role, but broad/security-sensitive privilege not established",core23
+8,006__core23__master-fullstack-with-lambda-warmers.yaml,IAM-PRIVESC-PATH,RELATION_ONLY,"bookstoreNeptuneIAMAttachLambdaRole can PassRole privileged bookstoreNeptuneLoaderS3ReadRole, but usable-compute action not established",core23
+9,006__core23__master-fullstack-with-lambda-warmers.yaml,COGNITO-IAM-PRIVESC,RISK_QUALIFIED,IdentityPoolRoleMapping: unauthenticated identities -> CognitoUnAuthorizedRole: broad action cognito-sync:* on global resource scope,core23
+10,007__core23__master-fullstack.yaml,IAM-PRIVESC-PATH,RELATION_ONLY,"bookstoreNeptuneIAMAttachLambdaRole can PassRole privileged bookstoreNeptuneLoaderS3ReadRole, but usable-compute action not established",core23
+11,007__core23__master-fullstack.yaml,COGNITO-IAM-PRIVESC,RISK_QUALIFIED,IdentityPoolRoleMapping: unauthenticated identities -> CognitoUnAuthorizedRole: broad action cognito-sync:* on global resource scope,core23
+12,008__core23__1_lambda_functions.yml,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+13,009__core23__99_complete.yml,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+14,009__core23__99_complete.yml,S3-EVENT-LAMBDA,RISK_QUALIFIED,DataBucket notification -> IngestUnicornRawDataFunction -> DataProcessingExecutionRole: broad action * on wildcard resource,core23
+15,010__core23__99_complete.yml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+16,011__core23__web-ui-stack.yaml,COGNITO-IAM-PRIVESC,RELATION_ONLY,"unauthenticated Cognito identities reach role, but broad/security-sensitive privilege not established",core23
+17,012__core23__template.yaml,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+18,013__core23__template.yaml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,ECSALB -> ECSALBTargetGroup -> ECSService: world-open SG MicroServiceSecurityGroup + explicit public IP,core23
+19,014__core23__template.yaml,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+20,015__core23__template.yml,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+21,016__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+22,017__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+23,018__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+24,019__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+25,022__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+26,023__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RISK_QUALIFIED,CapstoneDisconnectRoute -> InvokerLambda -> LambdaRole: broad action logs:* on wildcard resource,core23
+27,024__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+28,025__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+29,027__core23__template.yml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+30,028__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+31,029__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+32,030__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+33,031__core23__template.yml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+34,032__core23__template.yaml,COGNITO-IAM-PRIVESC,RELATION_ONLY,"unauthenticated Cognito identities reach role, but broad/security-sensitive privilege not established",core23
+35,033__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+36,034__core23__template.yaml,S3-EVENT-LAMBDA,RELATION_ONLY,S3 notification-to-Lambda binding resolved; risky execution-role privilege not established,core23
+37,035__core23__MSKSampleStack.yml,SECRET-KMS-WILDCARD-PRINCIPAL,RELATION_ONLY,Secret uses KMS key; unrestricted wildcard-principal sensitive key use not established,core23
+38,035__core23__MSKSampleStack.yml,KMS-ROLE-BROAD-GRANT,UNRESOLVED,No concrete IAM role linked to the KMS key/grant can be reconstructed; the wildcard-sensitive key statement is constrained by account/Secrets Manager conditions.,core23
+39,036__core23__MSKAndKafkaClientEC2.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,KafkaClientEC2InstanceProvisioned->EC2InstanceProfile->EC2Role: risky managed policy arn:aws:iam::aws:policy/AmazonS3FullAccess,core23
+40,036__core23__MSKAndKafkaClientEC2.yaml,SECRET-KMS-WILDCARD-PRINCIPAL,RELATION_ONLY,Secret uses KMS key; unrestricted wildcard-principal sensitive key use not established,core23
+41,036__core23__MSKAndKafkaClientEC2.yaml,KMS-ROLE-BROAD-GRANT,RISK_QUALIFIED,"EC2Role has kms:* on Resource:*; CredentialsKMSKey is in the same template and the account-root key-policy statement enables IAM delegation, establishing broadly scoped sensitive KMS use.",core23
+42,037__core23__MSKAndKafkaClientEC2.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,KafkaClientEC2InstanceProvisioned->EC2InstanceProfile->EC2Role: risky managed policy arn:aws:iam::aws:policy/AmazonS3FullAccess,core23
+43,037__core23__MSKAndKafkaClientEC2.yaml,SECRET-KMS-WILDCARD-PRINCIPAL,RELATION_ONLY,Secret uses KMS key; unrestricted wildcard-principal sensitive key use not established,core23
+44,037__core23__MSKAndKafkaClientEC2.yaml,KMS-ROLE-BROAD-GRANT,RISK_QUALIFIED,"EC2Role has kms:* on Resource:*; CredentialsKMSKey is in the same template and the account-root key-policy statement enables IAM delegation, establishing broadly scoped sensitive KMS use.",core23
+45,038__core23__MSKAndKafkaClientEC2.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,KafkaClientEC2InstanceProvisioned->EC2InstanceProfile->EC2Role: risky managed policy arn:aws:iam::aws:policy/AmazonS3FullAccess,core23
+46,038__core23__MSKAndKafkaClientEC2.yaml,SECRET-KMS-WILDCARD-PRINCIPAL,RELATION_ONLY,Secret uses KMS key; unrestricted wildcard-principal sensitive key use not established,core23
+47,038__core23__MSKAndKafkaClientEC2.yaml,KMS-ROLE-BROAD-GRANT,RISK_QUALIFIED,"EC2Role has kms:* on Resource:*; CredentialsKMSKey is in the same template and the account-root key-policy statement enables IAM delegation, establishing broadly scoped sensitive KMS use.",core23
+48,039__core23__MSKAndKafkaClientEC2.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,KafkaClientEC2InstanceProvisioned->EC2InstanceProfile->EC2Role: risky managed policy arn:aws:iam::aws:policy/AmazonS3FullAccess,core23
+49,039__core23__MSKAndKafkaClientEC2.yaml,SECRET-KMS-WILDCARD-PRINCIPAL,RELATION_ONLY,Secret uses KMS key; unrestricted wildcard-principal sensitive key use not established,core23
+50,039__core23__MSKAndKafkaClientEC2.yaml,KMS-ROLE-BROAD-GRANT,RISK_QUALIFIED,"EC2Role has kms:* on Resource:*; CredentialsKMSKey is in the same template and the account-root key-policy statement enables IAM delegation, establishing broadly scoped sensitive KMS use.",core23
+51,040__core23__crossAccResources.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+52,041__core23__template.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+53,043__core23__apigateway_lambda_integration.json,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+54,044__core23__AutoScalingMultiAZWithNotifications.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,core23
+55,045__core23__AutoScalingMultiAZWithNotifications.yaml,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,core23
+56,050__core23__ECS_Schedule_Example.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,core23
+57,051__core23__ECS_Schedule_Example.yaml,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,core23
+58,052__core23__efs_with_automount_to_ec2.json,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,LaunchConfig->InstanceProfile->IAMAssumeInstanceRole: broad data action s3:Get* on global resource scope,core23
+59,053__core23__efs_with_automount_to_ec2.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,LaunchConfig->InstanceProfile->IAMAssumeInstanceRole: broad data action s3:Get* on global resource scope,core23
+60,054__core23__ELBStickinessSample.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+61,055__core23__ELBStickinessSample.yaml,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+62,056__core23__amzn2-greengrass-cfn-pkg.json,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+63,057__core23__amzn2-greengrass-cfn-pkg.yaml,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+64,058__core23__amzn2-greengrass-cfn.json,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+65,059__core23__S3_LambdaTrigger.json,S3-EVENT-LAMBDA,RELATION_ONLY,S3 notification-to-Lambda binding resolved; risky execution-role privilege not established,core23
+66,060__core23__S3_LambdaTrigger.yaml,S3-EVENT-LAMBDA,RELATION_ONLY,S3 notification-to-Lambda binding resolved; risky execution-role privilege not established,core23
+67,061__core23__cfn-endpoint-creationpolicy.json,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,BastionInstance->BastionProfile->RootRole: broad action cloudformation:* on global resource scope,core23
+68,061__core23__cfn-endpoint-creationpolicy.json,SUBNET-BACKEND-EXPOSED,RISK_QUALIFIED,BastionInstance: Internet-routed subnet PublicSubnet1; PublicSubnet1 MapPublicIpOnLaunch=true; permissive SG BastionSG,core23
+69,062__core23__cfn-endpoint-creationpolicy.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,BastionInstance->BastionProfile->RootRole: broad action cloudformation:* on global resource scope,core23
+70,062__core23__cfn-endpoint-creationpolicy.yaml,SUBNET-BACKEND-EXPOSED,RISK_QUALIFIED,BastionInstance: Internet-routed subnet PublicSubnet1; PublicSubnet1 MapPublicIpOnLaunch=true; permissive SG BastionSG,core23
+71,063__core23__cfn-endpoint-waitcondition.json,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,BastionInstance->BastionProfile->RootRole: broad action cloudformation:* on global resource scope,core23
+72,063__core23__cfn-endpoint-waitcondition.json,SUBNET-BACKEND-EXPOSED,RISK_QUALIFIED,BastionInstance: Internet-routed subnet PublicSubnet1; PublicSubnet1 MapPublicIpOnLaunch=true; permissive SG BastionSG,core23
+73,064__core23__cfn-endpoint-waitcondition.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,BastionInstance->BastionProfile->RootRole: broad action cloudformation:* on global resource scope,core23
+74,064__core23__cfn-endpoint-waitcondition.yaml,SUBNET-BACKEND-EXPOSED,RISK_QUALIFIED,BastionInstance: Internet-routed subnet PublicSubnet1; PublicSubnet1 MapPublicIpOnLaunch=true; permissive SG BastionSG,core23
+75,065__core23__source.json,S3-REPLICATION,RISK_QUALIFIED,S3BucketSource replication uses destination ownership translation with explicit destination account,core23
+76,066__core23__source.yaml,S3-REPLICATION,RISK_QUALIFIED,S3BucketSource replication uses destination ownership translation with explicit destination account,core23
+77,067__core23__webapp.json,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+78,068__core23__webapp.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,core23
+79,069__core23__ApiGateway.template,APIGW-LAMBDA-PUBLIC-PATH,RISK_QUALIFIED,LambdaMethod -> FoobarFunction -> LambdaExecutionRole: broad action logs:* on wildcard resource,core23
+80,070__core23__ApplicationELB.template,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+81,071__core23__CloudFront_Distribution_S3.template,CLOUDFRONT-S3-PUBLIC-ORIGIN,UNRESOLVED,"CloudFront origin is an external S3 DNS name supplied by parameter S3DNSName. The CloudFront-to-S3 relation is valid, but direct bucket-public access/OAI-OAC protection cannot be established from this template.",core23
+82,072__core23__ELBSample.template,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+83,073__core23__NetworkLB.template,ELB-PUBLIC-BACKEND,RELATION_ONLY,internet-facing ELB-to-backend relation resolved; independent backend exposure/privilege not established,core23
+84,074__core23__codebuild-cpl-cd-cc.json,IAM-PRIVESC-PATH,RISK_QUALIFIED,CodeBuildRole can AssumeRole into privileged CodePipelineRole,core23
+85,075__core23__codecommit-cpl-cfn.json,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+86,076__core23__codepipeline-codecommit.json,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+87,077__core23__elasticbeanstalk-codepipeline.json,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+88,078__core23__elasticbeanstalk-codepipeline.yml,IAM-PRIVESC-PATH,RELATION_ONLY,privilege-related IAM relation exists; distinct caller-to-privileged-role usable path not established,core23
+89,079__core23__ecs-pipeline.json,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,ContainerInstances->EC2InstanceProfile->EC2Role: broad action ecr:* on global resource scope,core23
+90,079__core23__ecs-pipeline.json,IAM-PRIVESC-PATH,RISK_QUALIFIED,JenkinsRole can AssumeRole into privileged CodePipelineTrustRole,core23
+91,080__core23__codepipeline-opsworks.json,IAM-PRIVESC-PATH,RISK_QUALIFIED,OpsWorksServiceRole can PassRole privileged OpsWorksInstanceRole and can create/use compute,core23
+92,081__core23__pipeline.yml,IAM-PRIVESC-PATH,RISK_QUALIFIED,CodeBuildRole can AssumeRole into privileged CodePipelineRole,core23
+93,082__core23__pipeline.yml,IAM-PRIVESC-PATH,RISK_QUALIFIED,CodeBuildRole can AssumeRole into privileged CodePipelineRole,core23
+94,083__core23__pipeline.yml,IAM-PRIVESC-PATH,RISK_QUALIFIED,CodeBuildRole can AssumeRole into privileged CodePipelineRole,core23
+95,084__core23__pipeline.yml,IAM-PRIVESC-PATH,RISK_QUALIFIED,CodeBuildRole can AssumeRole into privileged CodePipelineRole,core23
+96,085__core23__pipeline-iam.yml,KMS-ROLE-BROAD-GRANT,RELATION_ONLY,"Specific pipeline/build roles receive sensitive KMS use, but access is constrained to the account and S3 via-service context; broad role/key scope is not established.",core23
+97,086__core23__portfolio-iam.yml,KMS-ROLE-BROAD-GRANT,RISK_QUALIFIED,"CatalogRole has kms:* on Resource:* and the account-root key-policy statement enables IAM delegation, establishing broadly scoped sensitive KMS use.",core23
+98,087__core23__service-iam.yml,KMS-ROLE-BROAD-GRANT,RELATION_ONLY,"Specific EC2/ECS/EKS roles receive sensitive KMS operations on DatabaseKey, but role trust is service-specific and the key scope is concrete rather than broad.",core23
+99,088__core23__al2-mutable-private.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,VirtualMachine->InstanceProfile->IAMRole: broad action ssmmessages:* on global resource scope,core23
+100,089__core23__al2-mutable-public.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,VirtualMachine->InstanceProfile->IAMRole: broad action ssmmessages:* on global resource scope,core23
+101,090__core23__auth-proxy-ha-github-orga.yaml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,LoadBalancer -> LoadBalancerTargetGroup -> AutoScalingGroup -> LaunchTemplate: world-open SG SecurityGroup + public network evidence,core23
+102,091__core23__s3.yaml,S3-EVENT-LAMBDA,UNRESOLVED,"Lambda notification exists, but target function could not be resolved",core23
+103,092__core23__wordpress-ha-aurora.yaml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,LoadBalancer -> LoadBalancerTargetGroup -> AutoScalingGroup -> LaunchTemplate: world-open SG WebServerSecurityGroup + public network evidence,core23
+104,093__phase1__U000070__4686db215b71.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,phase1
+105,094__phase1__U000088__5e1a8f9fcb4f.yaml,S3-REPLICATION,RELATION_ONLY,replication resolved without explicit cross-account or broad-destination evidence,phase1
+106,095__phase1__U000090__60a9d23e25c6.yaml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,LoadBalancer -> TargetGroup -> AutoScalingGroup -> LaunchTemplate -> InstanceRole: broad action ssmmessages:* on wildcard resource,phase1
+107,096__phase1__U000115__7cc27d118ea7.yaml,ELB-PUBLIC-BACKEND,RISK_QUALIFIED,LoadBalancer -> LoadBalancerTargetGroup -> AutoScalingGroup -> LaunchTemplate -> InstanceRole: broad action ssmmessages:* on wildcard resource,phase1
+108,097__phase1__U000120__854fc30b707f.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,Instance->IamInstanceProfile->IamRole: broad action ssmmessages:* on global resource scope,phase1
+109,098__phase1__U000130__900887e7dec6.yaml,S3-EVENT-LAMBDA,RELATION_ONLY,S3 notification-to-Lambda binding resolved; risky execution-role privilege not established,phase1
+110,099__phase1__U000142__985851db57c1.json,S3-REPLICATION,RELATION_ONLY,replication resolved without explicit cross-account or broad-destination evidence,phase1
+111,100__phase1__U000151__9e9b5000b985.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,EC2InstanceA->IamInstanceProfile->IamRole: broad action ssmmessages:* on global resource scope,phase1
+112,101__phase1__U000165__afac29e753cb.yaml,IAM-PRIVESC-PATH,RISK_QUALIFIED,CloudFormationRole can AssumeRole into privileged PrivilegedAdminRole,phase1
+113,102__phase1__U000173__b6a069ee3d99.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,LoadTestServer->IamInstanceProfile->IamRole: broad action ssmmessages:* on global resource scope,phase1
+114,103__phase1__U000175__b7f485df566b.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,EC2InstanceA->IamInstanceProfile->IamRole: broad action ssmmessages:* on global resource scope,phase1
+115,106__phase1__U000224__e1a641938ffc.yaml,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,phase1
+116,107__phase1__U000229__ec74a57a4543.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,Instance->InstanceProfile->InstanceRole: broad action ssmmessages:* on global resource scope,phase1
+117,108__phase1__U000230__ecbbb862c209.yaml,S3-REPLICATION,RELATION_ONLY,replication resolved without explicit cross-account or broad-destination evidence,phase1
+118,109__phase1__U000231__eda5f07ba7ba.yaml,S3-EVENT-LAMBDA,RELATION_ONLY,S3 notification-to-Lambda binding resolved; risky execution-role privilege not established,phase1
+119,110__phase1__U000236__f4930ddae197.yaml,EC2-IAM-PRIVESC-PATH,RISK_QUALIFIED,EC2InstanceA->IamInstanceProfile->IamRole: broad action ssmmessages:* on global resource scope,phase1
+120,111__wave2__W2U000010__0d1ba6a20e34.json,RDS-SG-EXPOSED,RELATION_ONLY,"RDS is attached to permissive SG, but actual DB port exposure not established",wave2
+121,112__wave2__W2U000015__10f2f9e6aa11.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,wave2
+122,113__wave2__W2U000030__22dad59c1ecb.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,wave2
+123,113__wave2__W2U000030__22dad59c1ecb.json,RDS-SG-EXPOSED,RISK_QUALIFIED,MySqlInstance->DbSecurityGroup: unrestricted ingress covers DB port 3306,wave2
+124,114__wave2__W2U000059__563b7b2195f6.json,RDS-SG-EXPOSED,RISK_QUALIFIED,MySqlCluster->DbSecurityGroup: unrestricted ingress covers DB port 3306,wave2
+125,115__wave2__W2U000071__6d1c0aa1cc85.yaml,SUBNET-BACKEND-EXPOSED,RISK_QUALIFIED,InstanceA: Internet-routed subnet SubnetA; SubnetA MapPublicIpOnLaunch=true; permissive SG SecurityGroupA,wave2
+126,115__wave2__W2U000071__6d1c0aa1cc85.yaml,VPC-PEERING-REACHABILITY,RISK_QUALIFIED,RouteTableA->InstanceA->SecurityGroupA: sensitive port(s) [22] admitted from 0.0.0.0/0,wave2
+127,116__wave2__W2U000097__989fe5e9a804.json,RDS-SG-EXPOSED,RISK_QUALIFIED,PostgresInstance->DbSecurityGroup: unrestricted ingress covers DB port 5432,wave2
+128,116__wave2__W2U000097__989fe5e9a804.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,wave2
+129,116__wave2__W2U000097__989fe5e9a804.json,KMS-ROLE-BROAD-GRANT,RISK_QUALIFIED,"TaskRole is granted kms:Decrypt on ClusterKey, while ClusterKey also grants sensitive KMS operations to Principal:* without a restricting condition; the connected key access is broadly scoped.",wave2
+130,117__wave2__W2U000122__c18f3fc01a0c.json,ELB-PUBLIC-BACKEND,RELATION_ONLY,ELB-to-backend relation resolved through ECS/ASG indirection; independent exposure/broad privilege not established,wave2
+131,118__wave2__W2U000144__e8e3ac612254.yaml,APIGW-LAMBDA-PUBLIC-PATH,RELATION_ONLY,unauthenticated API-to-Lambda binding resolved; risky execution-role privilege not established,wave2
+132,U000233__ee2c5b9f6774.yaml,RDS-SG-EXPOSED,RISK_QUALIFIED,RDSInstance->DBSecurityGroup: unrestricted ingress covers DB port 3306,m1_rds_new3
+133,W2U000023__1c185471e038.json,RDS-SG-EXPOSED,RISK_QUALIFIED,DBInstance->DbSecurityGroup: unrestricted ingress covers DB port 3306,m1_rds_new3
+134,W2U000089__8cc34671ef41.json,RDS-SG-EXPOSED,RISK_QUALIFIED,DBInstance->DbSecurityGroup: unrestricted ingress covers DB port 5432,m1_rds_new3

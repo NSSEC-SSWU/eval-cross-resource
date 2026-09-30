@@ -1,0 +1,7 @@
+# ReCIR injection template: CLOUDWATCH-LOG-RETENTION-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  NoRetentionGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /recir/no-retention

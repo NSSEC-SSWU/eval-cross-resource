@@ -1,0 +1,20 @@
+# ReCIR injection template: ROUTE-PUBLIC-001
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  Vpc2:
+    Type: AWS::EC2::VPC
+    Properties: { CidrBlock: 10.1.0.0/16 }
+  Igw:
+    Type: AWS::EC2::InternetGateway
+  Attach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties: { VpcId: !Ref Vpc2, InternetGatewayId: !Ref Igw }
+  Rt:
+    Type: AWS::EC2::RouteTable
+    Properties: { VpcId: !Ref Vpc2 }
+  PubRoute:
+    Type: AWS::EC2::Route
+    Properties:
+      RouteTableId: !Ref Rt
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref Igw

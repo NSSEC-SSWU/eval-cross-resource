@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Development qualifier-negative: public Lambda URL still reaches function, but execution role has no broad data access'
+Resources:
+  DataRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: minimal-logs
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+            Resource: arn:aws:logs:us-east-1:111122223333:log-group:/aws/lambda/example:*
+  PublicFn:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: recir-public-data-fn
+      Runtime: python3.12
+      Handler: index.handler
+      Role:
+        Fn::GetAtt: DataRole.Arn
+      Code:
+        ZipFile: "def handler(e, c):\n    return 'ok'\n"
+  FnUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn:
+        Ref: PublicFn
+      AuthType: NONE

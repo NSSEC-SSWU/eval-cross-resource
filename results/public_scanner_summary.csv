@@ -1,0 +1,8 @@
+"tool","usable_output","raw_findings","relation_level_direct","note"
+"Checkov","109/111","1489","0","2 parser-error templates"
+"cfn_nag","111/111","922","0",""
+"Trivy","111/111","1302","0","includes extension-normalized follow-up probes"
+"KICS","111/111","2706","1","one RDS-SG-EXPOSED DIRECT finding"
+"Snyk IaC","107/111","764","0","4 MSK templates failed YAML parsing"
+"Five-scanner aggregate","111/111","7183","1","sum across five scanners; not deduplicated unique findings"
+"CFRipper (best-effort text)","77/111","13829","0","JSON parseable 58/111"

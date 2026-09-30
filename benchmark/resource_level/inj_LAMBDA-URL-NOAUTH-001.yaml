@@ -1,0 +1,9 @@
+# ReCIR injection template: LAMBDA-URL-NOAUTH-001
+# Lambda Function URL AuthType=NONE
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  PubUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: 'arn:aws:lambda:us-east-1:111111111111:function:f'
+      AuthType: NONE
